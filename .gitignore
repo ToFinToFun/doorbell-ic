@@ -5,3 +5,8 @@ build
 builds
 app/src/main/assets/linhome.zip
 app/build
+
+# Doorbell-IC: hemligheter läggs in vid bygget, aldrig i repot
+app/google-services.json
+*.keystore.local
+keystore.local.properties

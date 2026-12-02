@@ -8,7 +8,7 @@
 mtu=1300
 force_ice_disablement=1
 firewall_policy=0
-stun_server=stun.linphone.org
+stun_server=turn.paasovaara.se
 
 [sip]
 guess_hostname=1
@@ -36,7 +36,7 @@ enabled=1
 [assistant]
 ; MD5 / SHA-256
 password_algo=MD5
-domain=sip.linhome.org
+domain=voip.paasovaara.se
 freesip_url=https://subscribe.linhome.org/login
 
 [rtp]
@@ -51,6 +51,10 @@ log_collection_upload_server_url=https://files.linphone.org/http-file-transfer-s
 
 [proxy_default_values]
 reg_expires=31536000
+push_notification_allowed=1
+[app]
+# Doorbell-IC: ingen push-gateway hos Belledonne, vår Flexisip skickar push själv
+auto_create_push_gateway_account=0
 
 [account_creator]
 backend=1

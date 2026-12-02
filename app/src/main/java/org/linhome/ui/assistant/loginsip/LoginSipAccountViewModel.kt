@@ -91,6 +91,7 @@ class LoginSipAccountViewModel :
             Log.i("[Account] created Account with domain ${account.params.domain}")
             account.params.clone().also { newParams ->
                 newParams.expires = expiration.toInt()
+                newParams.pushNotificationAllowed = true // Doorbell-IC: push via egen Flexisip
                 newParams.transport = accountCreator.transport
                 if (!TextUtils.isEmpty(proxy)) {
                     val cleanProxy = if (proxy?.startsWith("sip") == true) proxy.replace("sip:","")
