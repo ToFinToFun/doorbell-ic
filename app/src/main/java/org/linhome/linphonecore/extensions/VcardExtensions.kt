@@ -34,13 +34,13 @@ fun Vcard.isValid():  Boolean {
     if (card.sipAddresses.size == 0)
         return false
 
-    val validType =  card.getExtendedPropertiesValuesByName(Device.vcard_device_type_header)?.first()?.let {
+    val validType =  card.getExtendedPropertiesValuesByName(Device.vcard_device_type_header).firstOrNull()?.let {
         DeviceTypes.deviceTypeSupported(it)
     }?:false
 
     if (!validType) {
         Log.e("[Device] vCard validation : invalid type ${
-            card.getExtendedPropertiesValuesByName(Device.vcard_device_type_header).first()
+            card.getExtendedPropertiesValuesByName(Device.vcard_device_type_header).firstOrNull()
         }")
         return false
     }
