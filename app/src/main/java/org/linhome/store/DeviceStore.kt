@@ -173,11 +173,15 @@ object DeviceStore {
                 Log.e("[DeviceStore] unable to create device from card (card is null or invdalid) : ${friend.vcard?.asVcard4String()} ")
             }
         }
+        val myAddress = LinhomeApplication.coreContext.core.defaultAccount?.params?.identityAddress?.asStringUriOnly()
         serverFriendList?.friends?.forEach { friend ->
             Log.i("[DeviceStore] Found remote friend  : ${friend.name} ")
             val card = friend.vcard
-            if (card != null && card.isValid()) {
-                val device = Device(card!!, true)
+            if (card != null && card.isValid() && card.sipAddresses.isNotEmpty()) {
+                val device = try { Device(card, true) } catch (e: Exception) {
+                    Log.e("[DeviceStore] unable to create device from remote vCard: $e"); return@forEach }
+                // Doorbell-IC: visa inte det egna kontot i listan
+                if (device.address == myAddress) return@forEach
                 if (devices.filter { it.address == device.address }.isEmpty())
                     devices.add(device)
                 Log.i("[DeviceStore] added remote device : ${friend.vcard?.asVcard4String()} ")

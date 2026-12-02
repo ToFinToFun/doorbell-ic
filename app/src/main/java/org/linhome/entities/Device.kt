@@ -82,11 +82,12 @@ data class Device(
         xDigitsUUID(), type, name, address, actionsMethodType, actions, isRemotelyProvisionned
     )
 
-    constructor (card:Vcard, isRemotelyProvisionned:Boolean) : this(card.sipAddresses.component1()?.asStringUriOnly()!!.md5(),
-        card.getExtendedPropertiesValuesByName(vcard_device_type_header).component1(),
-        card.fullName!!,
-        card.sipAddresses.component1()?.asStringUriOnly()!!,
-        vCardActionMethodsToDeviceMethods.get(card.getExtendedPropertiesValuesByName(vcard_action_method_type_header).component1()),
+    // Doorbell-IC: tål vCards utan typ/protokoll/namn (t.ex. familjemedlemmar), i stället för att krascha på component1()
+    constructor (card:Vcard, isRemotelyProvisionned:Boolean) : this(card.sipAddresses.firstOrNull()?.asStringUriOnly()!!.md5(),
+        card.getExtendedPropertiesValuesByName(vcard_device_type_header).firstOrNull(),
+        card.fullName ?: card.sipAddresses.firstOrNull()?.asStringUriOnly()!!,
+        card.sipAddresses.firstOrNull()?.asStringUriOnly()!!,
+        vCardActionMethodsToDeviceMethods.get(card.getExtendedPropertiesValuesByName(vcard_action_method_type_header).firstOrNull()),
         ArrayList(),
         isRemotelyProvisionned)
     {

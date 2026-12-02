@@ -142,8 +142,9 @@ class CallViewModel(val call: Call) : ViewModel() {
             if (cstate == Call.State.IncomingReceived) {
                 call.extendedAcceptEarlyMedia()
             } else
-                if (cstate == Call.State.StreamsRunning && call.callLog?.dir == Call.Dir.Outgoing) {
-                    if (!call.isRecording) {
+                if (cstate == Call.State.StreamsRunning) {
+                    // Doorbell-IC: högtalare som standard även när man svarar, så att man ser bilden medan man pratar
+                    if (call.callLog?.dir == Call.Dir.Outgoing && !call.isRecording) {
                         call.startRecording()
                     }
                     coreContext.core.forceSpeakerAudioRoute()
