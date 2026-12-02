@@ -83,6 +83,11 @@ class LinhomeApplication : Application() {
             coreContext.core.isNativeRingingEnabled = true
             coreContext.core.friendsDatabasePath = context.filesDir.absolutePath+"/devices.db"
             setDefaultCodecs()
+            // Doorbell-IC: svara med samma H.264-profil som Axis-intercomen erbjuder (Main 4d001f).
+            // Med linphones standard (Baseline 42801F) startar intercomen (pjmedia) aldrig bildsändningen.
+            coreContext.core.videoPayloadTypes.filter { it.mimeType.equals("H264", true) }.forEach {
+                it.recvFmtp = "profile-level-id=4d001f;packetization-mode=1"
+            }
             return true
 
         }
