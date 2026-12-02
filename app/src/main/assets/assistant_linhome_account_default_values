@@ -18,7 +18,7 @@
     <entry name="protocols" overwrite="true"></entry>
   </section>
   <section name="misc">
-      <entry name="contacts-vcard-list" overwrite="true">https://subscribe.linhome.org/contacts/vcard</entry>
+      <entry name="contacts-vcard-list" overwrite="true">https://flexisip.paasovaara.se/contacts/vcard</entry>
   </section>
   <section name="assistant">
     <entry name="domain" overwrite="true">sip.linhome.org</entry>

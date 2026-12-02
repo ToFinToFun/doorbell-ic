@@ -149,7 +149,7 @@ object DeviceStore {
             core.config?.setString(
                 "misc",
                 "contacts-vcard-list",
-                "https://subscribe.linhome.org/contacts/vcard"
+                "https://flexisip.paasovaara.se/contacts/vcard"
             )
             core.config?.sync()
             core.stop()
