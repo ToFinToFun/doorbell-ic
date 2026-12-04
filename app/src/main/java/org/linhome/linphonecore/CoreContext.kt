@@ -127,6 +127,7 @@ class CoreContext(
                 }
                 Log.d("[Context] Configuration is \n : ${core.config.dump()}")
                 reAssertKeepAliveForegroundServiceAfterStartup()
+                fetchServerSettings()
             }
         }
 
@@ -246,6 +247,80 @@ class CoreContext(
         const val PROVISIONING_ME = "https://flexisip.paasovaara.se/provisioning/me"
     }
 
+
+    // Doorbell-IC: hämta inställningar från servern (Account Manager /provisioning/me) med kontots
+    // digest-inloggning och spara dem; de gäller fullt ut från nästa start. Körs i bakgrunden efter varje start.
+    private var settingsFetched = false
+    private fun fetchServerSettings() {
+        if (settingsFetched) return
+        val account = core.defaultAccount ?: core.accountList.firstOrNull() ?: return
+        val user = account.params.identityAddress?.username ?: return
+        val domain = account.params.identityAddress?.domain ?: return
+        val infos = core.authInfoList.filter { it.username == user && !it.ha1.isNullOrEmpty() }
+        if (infos.isEmpty()) return
+        settingsFetched = true
+        Thread {
+            try {
+                val url = java.net.URL(PROVISIONING_ME)
+                fun open(auth: String?): java.net.HttpURLConnection =
+                    (url.openConnection() as java.net.HttpURLConnection).apply {
+                        connectTimeout = 15000; readTimeout = 15000
+                        setRequestProperty("X-Linphone-Provisioning", "1")
+                        setRequestProperty("From", "sip:$user@$domain")
+                        setRequestProperty("User-Agent", core.userAgent)
+                        if (auth != null) setRequestProperty("Authorization", auth)
+                    }
+                val first = open(null)
+                val challenge = first.headerFields.entries
+                    .filter { it.key.equals("WWW-Authenticate", true) }.flatMap { it.value }.joinToString(", ")
+                first.disconnect()
+                fun attr(c: String, n: String) =
+                    Regex("$n=\"?([^\",]*)\"?").find(c)?.groupValues?.get(1)
+                val challenges = challenge.split(Regex("(?=Digest )")).filter { it.startsWith("Digest") }
+                var chosen: Pair<String, org.linphone.core.AuthInfo>? = null
+                for (alg in listOf("SHA-256", "MD5")) {
+                    val c = challenges.firstOrNull { (attr(it, "algorithm") ?: "MD5").equals(alg, true) } ?: continue
+                    val ai = infos.firstOrNull { (it.algorithm ?: "MD5").equals(alg, true) } ?: continue
+                    chosen = Pair(c, ai); break
+                }
+                if (chosen == null) { Log.e("[Context] settings: no usable digest challenge"); settingsFetched = false; return@Thread }
+                val (c, ai) = chosen
+                val alg = attr(c, "algorithm") ?: "MD5"
+                val md = if (alg.equals("SHA-256", true)) "SHA-256" else "MD5"
+                fun h(x: String) = java.security.MessageDigest.getInstance(md).digest(x.toByteArray())
+                    .joinToString("") { "%02x".format(it) }
+                val realm = attr(c, "realm") ?: domain
+                val nonce = attr(c, "nonce") ?: ""
+                val opaque = attr(c, "opaque")
+                val cnonce = java.util.UUID.randomUUID().toString().replace("-", "").take(16)
+                val nc = "00000001"
+                val resp = h("${ai.ha1}:$nonce:$nc:$cnonce:auth:${h("GET:${url.path}")}")
+                val auth = "Digest username=\"$user\", realm=\"$realm\", nonce=\"$nonce\", uri=\"${url.path}\", " +
+                        "algorithm=$alg, qop=auth, nc=$nc, cnonce=\"$cnonce\", response=\"$resp\"" +
+                        (if (opaque != null) ", opaque=\"$opaque\"" else "")
+                val conn = open(auth)
+                val code = conn.responseCode
+                val xml = if (code == 200) conn.inputStream.bufferedReader().readText() else ""
+                conn.disconnect()
+                Log.i("[Context] settings: /provisioning/me -> $code (${xml.length} bytes)")
+                if (code != 200 || !xml.contains("<config")) { settingsFetched = false; return@Thread }
+                coreThreadPost {
+                    val err = core.config.loadFromXmlString(xml)
+                    core.config.setString("misc", "config-uri", null)
+                    core.config.sync()
+                    Log.i("[Context] settings saved, takes full effect at next start (result=$err)")
+                }
+            } catch (e: Exception) {
+                settingsFetched = false
+                Log.e("[Context] settings fetch failed: $e")
+            }
+        }.start()
+    }
+
+    private fun coreThreadPost(r: () -> Unit) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post { r() }
+    }
+
     // Doorbell-IC: skicka loggen till vår egen server 45 s och 5 min efter varje start (felsökning utan att vara hemma)
     private fun scheduleLogUpload() {
         val url = context.getString(R.string.log_upload_url)
@@ -279,10 +354,13 @@ class CoreContext(
         // Engångslänken som telefonen provisionerades med byts mot /provisioning/me, så att ändringar
         // i Account Manager når telefonen utan ny länk eller rensning.
         val configUri = core.config.getString("misc", "config-uri", null)
-        val hasAccount = core.config.getString("auth_info_0", "username", null) != null
-        if (hasAccount && configUri != PROVISIONING_ME) {
-            Log.i("[Context] config-uri $configUri -> $PROVISIONING_ME")
-            core.config.setString("misc", "config-uri", PROVISIONING_ME)
+        // SDK 5.4 fastnar i läget Configuring när config-uri kräver digest-inloggning (401 -> nytt försök ->
+        // svaret behandlas aldrig) och registrerar då aldrig. Därför hämtar appen /provisioning/me själv
+        // efter start (fetchServerSettings) och motorn får aldrig den adressen.
+        if (configUri == PROVISIONING_ME) {
+            Log.i("[Context] removing config-uri $configUri (fetched by the app instead)")
+            core.config.setString("misc", "config-uri", null)
+            core.provisioningUri = null
             core.config.sync()
         }
         core.start()
