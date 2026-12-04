@@ -246,6 +246,24 @@ class CoreContext(
         const val PROVISIONING_ME = "https://flexisip.paasovaara.se/provisioning/me"
     }
 
+    // Doorbell-IC: skicka loggen till vår egen server 45 s och 5 min efter varje start (felsökning utan att vara hemma)
+    private fun scheduleLogUpload() {
+        val url = context.getString(R.string.log_upload_url)
+        if (url.isEmpty()) return
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        listOf(45_000L, 300_000L).forEach { delay ->
+            handler.postDelayed({
+                try {
+                    core.logCollectionUploadServerUrl = url
+                    Log.i("[Context] uploading log collection")
+                    core.uploadLogCollection()
+                } catch (e: Exception) {
+                    Log.e("[Context] log upload failed: $e")
+                }
+            }, delay)
+        }
+    }
+
     fun start(isPush: Boolean = false, startService: Boolean = true) {
         Log.i("[Context] Starting")
 
@@ -268,6 +286,7 @@ class CoreContext(
             core.config.sync()
         }
         core.start()
+        scheduleLogUpload()
 
         configureCore()
 
