@@ -1151,6 +1151,7 @@
 	</section>
 	
 	<section name="action_open_door">
+		<entry name="sv">Öppna dörren</entry>
 		<entry name="default">Open the door</entry>
 		<entry name="fr">Ouvrir la porte</entry>
 		<entry name="pl">Otwórz drzwi</entry>
@@ -1159,6 +1160,7 @@
 	</section>
 	
 	<section name="action_open_gate">
+		<entry name="sv">Öppna grinden</entry>
 		<entry name="default">Open the gate</entry>
 		<entry name="fr">Ouvrir le portail</entry>
 		<entry name="pl">Otwórz bramę</entry>
@@ -1167,6 +1169,7 @@
 	</section>
 	
 	<section name="action_lightup">
+		<entry name="sv">Tänd belysningen</entry>
 		<entry name="default">Switch on the light</entry>
 		<entry name="fr">Allumer la lumière</entry>
 		<entry name="pl">Włącz światło</entry>
@@ -1175,6 +1178,7 @@
 	</section>
 
 	<section name="action_unlock">
+		<entry name="sv">Lås upp</entry>
 		<entry name="default">Unlock</entry>
 		<entry name="fr">Dévérouiller</entry>
 		<entry name="pl">Otwórz</entry>
@@ -1182,6 +1186,21 @@
 		<entry name="bg">Отключване</entry>
 	</section>
 	
+	<section name="action_unlock_long">
+		<entry name="sv">Håll upplåst</entry>
+		<entry name="default">Keep unlocked</entry>
+	</section>
+
+	<section name="action_garage">
+		<entry name="sv">Lås upp garaget</entry>
+		<entry name="default">Unlock the garage</entry>
+	</section>
+
+	<section name="action_failed">
+		<entry name="sv">"{0}" misslyckades</entry>
+		<entry name="default">"{0}" failed</entry>
+	</section>
+
 	<section name="action_code">
 		<entry name="default">Code</entry>
 		<entry name="fr">Code</entry>
@@ -1191,6 +1210,7 @@
 	</section>
 	
 	<section name="action_sent">
+		<entry name="sv">"{0}" skickat</entry>
 		<entry name="default">"{0}" sent</entry>
 		<entry name="fr">"{0}" envoyé</entry>
 		<entry name="bg">"{0}" изпратено</entry>

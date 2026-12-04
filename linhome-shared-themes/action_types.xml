@@ -18,4 +18,14 @@
 		<entry name="icon">icons/unlock</entry>
 	</section>
 
+	<!-- Doorbell-IC -->
+	<section name="action_unlock_long">
+		<entry name="textkey">action_unlock_long</entry>
+		<entry name="icon">icons/unlock</entry>
+	</section>
+	<section name="action_garage">
+		<entry name="textkey">action_garage</entry>
+		<entry name="icon">icons/door</entry>
+	</section>
+
 </config>

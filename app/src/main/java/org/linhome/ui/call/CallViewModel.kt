@@ -211,6 +211,31 @@ class CallViewModel(val call: Call) : ViewModel() {
     }
 
 
+    private fun sendHttpAction(action: Action) {
+        val user = coreContext.core.defaultAccount?.params?.identityAddress?.username ?: ""
+        GlobalScope.launch(context = Dispatchers.IO) {
+            val ok = try {
+                val conn = java.net.URL(action.code).openConnection() as java.net.HttpURLConnection
+                conn.requestMethod = "POST"
+                conn.connectTimeout = 8000
+                conn.readTimeout = 8000
+                conn.doOutput = true
+                conn.setRequestProperty("Content-Type", "application/json")
+                conn.outputStream.use { it.write("{\"anvandare\":\"$user\",\"atgard\":\"${action.type}\"}".toByteArray()) }
+                val code = conn.responseCode
+                conn.disconnect()
+                Log.i("[CallViewModel] HTTP action ${action.type} -> $code")
+                code in 200..299
+            } catch (e: Exception) {
+                Log.e("[CallViewModel] HTTP action ${action.type} failed: $e")
+                false
+            }
+            GlobalScope.launch(context = Dispatchers.Main) {
+                DialogUtil.toast(if (ok) "action_sent" else "action_failed", oneArg = action.actionText())
+            }
+        }
+    }
+
     fun toggleVideoFullScreen() {
         videoFullScreen.value = !videoFullScreen.value!!
     }
@@ -219,6 +244,11 @@ class CallViewModel(val call: Call) : ViewModel() {
         val actionMethodType = device.value?.let { d->
             d.actionsMethodType
         } ?: corePreferences.defaultActionsMethodType
+        // Doorbell-IC: åtgärder vars kod är en https-adress (HA-webhook) anropas direkt, i stället för DTMF till enheten
+        if (action.code?.startsWith("https://") == true) {
+            sendHttpAction(action)
+            return
+        }
         Log.i("[CallViewModel] received user request to send DTMF: ${action.code} via $actionMethodType")
         when (actionMethodType) {
             "method_dtmf_sip_info" -> {

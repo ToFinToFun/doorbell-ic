@@ -234,6 +234,10 @@ class CoreContext(
     }
 
 
+    companion object {
+        const val PROVISIONING_ME = "https://flexisip.paasovaara.se/provisioning/me"
+    }
+
     fun start(isPush: Boolean = false, startService: Boolean = true) {
         Log.i("[Context] Starting")
 
@@ -245,6 +249,16 @@ class CoreContext(
             core.enterBackground()
         }
         core.config.setBool("net", "use_legacy_push_notification_params", true)
+        // Doorbell-IC: inställningar hämtas från servern vid varje start (digest med kontots lösenord).
+        // Engångslänken som telefonen provisionerades med byts mot /provisioning/me, så att ändringar
+        // i Account Manager når telefonen utan ny länk eller rensning.
+        val configUri = core.config.getString("misc", "config-uri", null)
+        val hasAccount = core.config.getString("auth_info_0", "username", null) != null
+        if (hasAccount && configUri != PROVISIONING_ME) {
+            Log.i("[Context] config-uri $configUri -> $PROVISIONING_ME")
+            core.config.setString("misc", "config-uri", PROVISIONING_ME)
+            core.config.sync()
+        }
         core.start()
 
         configureCore()
