@@ -69,7 +69,7 @@ class SideMenuFragment : Fragment() {
 
         binding.disconnect.root.background =
             Theme.selectionEffectAsStateListDrawable("sidemenu_option")
-        binding.root.setBackgroundColor(Theme.getColor("color_b"))
+        binding.root.setBackgroundColor(Theme.getColor("color_card"))
 
         binding.disconnect.root.setOnClickListener {
             DialogUtil.confirm(
