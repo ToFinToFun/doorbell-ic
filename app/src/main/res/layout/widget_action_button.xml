@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Knapp för dörrens åtgärder i samtalet (6 st i två rader). Byggd på widget_call_button men flexibel bredd. -->
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable name="icon" type="String" />
+        <variable name="text" type="String" />
+        <variable name="backgroundeffect" type="String" />
+        <variable name="tint" type="String" />
+        <variable name="onClick" type="android.view.View.OnClickListener" />
+    </data>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <RelativeLayout
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:background="@drawable/round_shape_outline_color_c"
+            android:padding="2dp">
+
+            <ImageView
+                android:id="@+id/button_icon"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:padding="12dp"
+                android:focusable="true"
+                android:clickable="true"
+                android:background="@drawable/round_shape"
+                icon='@{icon}'
+                backgroundeffect='@{backgroundeffect}'
+                tint='@{tint}'
+                android:onClick="@{onClick}" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/button_text"
+            style='@{"call_action_button"}'
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:onClick="@{onClick}"
+            text='@{text}' />
+    </LinearLayout>
+</layout>

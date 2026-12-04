@@ -57,7 +57,7 @@ class DeviceInfoActionsAdapter(private val actions: ArrayList<Action>) :
 
         fun bindItems(action: Action, showTopSeparator:Boolean) {
             type.text = action.typeName()
-            code.text = action.code
+            code.text = if (action.code?.startsWith("http") == true) "" else action.code
             topSeparator.visibility = if (showTopSeparator) View.VISIBLE else View.INVISIBLE
             Theme.setIcon(ActionTypes.iconNameForActionType(action.type!!), icon)
         }

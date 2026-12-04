@@ -1,68 +1,97 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:bind="http://schemas.android.com/tools">
 
+    <!-- Upp till 6 åtgärder i två rader om tre (andra raden visas bara när det finns fler än tre). -->
     <data>
-
         <import type="android.view.View" />
-
         <variable
             name="callmodel"
             type="org.linhome.ui.call.CallViewModel" />
     </data>
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
 
-
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
         <include
-            android:id="@+id/action1"
-            layout="@layout/widget_call_button"
+            layout="@layout/widget_action_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
             android:layout_weight="1"
             android:visibility='@{callmodel.actions.size()>0 ? View.VISIBLE : View.INVISIBLE}'
             bind:backgroundeffect='@{"incall_call_button"}'
             bind:icon='@{callmodel.actions.size()>0 ? callmodel.actions.get(0).iconName() : null}'
             bind:onClick="@{()->callmodel.performAction(callmodel.actions.get(0))}"
-            bind:outline='@{true}'
             bind:text="@{callmodel.actions.size()>0 ? callmodel.actions.get(0).actionText() : null}"
             bind:tint='@{"color_c"}' />
-
-
         <include
-            layout="@layout/widget_call_button"
+            layout="@layout/widget_action_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
             android:layout_weight="1"
             android:visibility='@{callmodel.actions.size()>1 ? View.VISIBLE : View.INVISIBLE}'
             bind:backgroundeffect='@{"incall_call_button"}'
             bind:icon='@{callmodel.actions.size()>1 ? callmodel.actions.get(1).iconName() : null}'
             bind:onClick="@{()->callmodel.performAction(callmodel.actions.get(1))}"
-            bind:outline='@{true}'
             bind:text="@{callmodel.actions.size()>1 ? callmodel.actions.get(1).actionText() : null}"
             bind:tint='@{"color_c"}' />
-
         <include
-            layout="@layout/widget_call_button"
+            layout="@layout/widget_action_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
             android:layout_weight="1"
             android:visibility='@{callmodel.actions.size()>2 ? View.VISIBLE : View.INVISIBLE}'
             bind:backgroundeffect='@{"incall_call_button"}'
             bind:icon='@{callmodel.actions.size()>2 ? callmodel.actions.get(2).iconName() : null}'
             bind:onClick="@{()->callmodel.performAction(callmodel.actions.get(2))}"
-            bind:outline='@{true}'
             bind:text="@{callmodel.actions.size()>2 ? callmodel.actions.get(2).actionText() : null}"
             bind:tint='@{"color_c"}' />
-
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility='@{callmodel.actions.size()>3 ? View.VISIBLE : View.GONE}'>
+        <include
+            layout="@layout/widget_action_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility='@{callmodel.actions.size()>3 ? View.VISIBLE : View.INVISIBLE}'
+            bind:backgroundeffect='@{"incall_call_button"}'
+            bind:icon='@{callmodel.actions.size()>3 ? callmodel.actions.get(3).iconName() : null}'
+            bind:onClick="@{()->callmodel.performAction(callmodel.actions.get(3))}"
+            bind:text="@{callmodel.actions.size()>3 ? callmodel.actions.get(3).actionText() : null}"
+            bind:tint='@{"color_c"}' />
+        <include
+            layout="@layout/widget_action_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility='@{callmodel.actions.size()>4 ? View.VISIBLE : View.INVISIBLE}'
+            bind:backgroundeffect='@{"incall_call_button"}'
+            bind:icon='@{callmodel.actions.size()>4 ? callmodel.actions.get(4).iconName() : null}'
+            bind:onClick="@{()->callmodel.performAction(callmodel.actions.get(4))}"
+            bind:text="@{callmodel.actions.size()>4 ? callmodel.actions.get(4).actionText() : null}"
+            bind:tint='@{"color_c"}' />
+        <include
+            layout="@layout/widget_action_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:visibility='@{callmodel.actions.size()>5 ? View.VISIBLE : View.INVISIBLE}'
+            bind:backgroundeffect='@{"incall_call_button"}'
+            bind:icon='@{callmodel.actions.size()>5 ? callmodel.actions.get(5).iconName() : null}'
+            bind:onClick="@{()->callmodel.performAction(callmodel.actions.get(5))}"
+            bind:text="@{callmodel.actions.size()>5 ? callmodel.actions.get(5).actionText() : null}"
+            bind:tint='@{"color_c"}' />
+        </LinearLayout>
     </LinearLayout>
 </layout>
