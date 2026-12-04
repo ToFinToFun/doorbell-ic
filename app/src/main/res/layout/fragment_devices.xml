@@ -13,6 +13,22 @@
         tools:context=".ui.devices.DevicesFragment"
         backgoundcolor='@{"color_bg"}'
         >
+        <!-- Familjevapnet som svag bakgrund bakom enhetslistan -->
+        <ImageView
+            android:id="@+id/vapen"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:alpha="0.22"
+            android:importantForAccessibility="no"
+            android:src="@drawable/vapen"
+            app:layout_constraintWidth_percent="0.75"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintVertical_bias="0.62" />
+
         <TextView
             android:id="@+id/title"
             android:layout_width="300dp"

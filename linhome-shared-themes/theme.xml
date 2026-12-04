@@ -46,7 +46,7 @@
 	<!-- Button effects DEFAULT/SELECTED/DISABLED selection-effect. One color for default state, one color for selected state <key in app> -->
 
 	<section name="selection-effect.sidemenu_option">
-		<entry name="default">color_b</entry>
+		<entry name="default">color_card</entry>
 		<entry name="selected">color_a</entry>
 	</section>
 
@@ -56,8 +56,8 @@
 	</section>
 
 	<section name="selection-effect.settings_item">
-		<entry name="default">color_c</entry>
-		<entry name="selected">color_h</entry>
+		<entry name="default">color_bg</entry>
+		<entry name="selected">color_i</entry>
 	</section>
 
 	<section name="selection-effect.primary_color">
@@ -159,6 +159,13 @@
 	<section name="textview-style.tabbar_unread_count">
 		<entry name="text-color">color_c</entry>
 		<entry name="font">Roboto-Bold</entry>
+		<entry name="size">12</entry>
+		<entry name="align">center</entry>
+	</section>
+
+	<section name="textview-style.door_action_button">
+		<entry name="text-color">color_c</entry>
+		<entry name="font">Roboto-Regular</entry>
 		<entry name="size">12</entry>
 		<entry name="align">center</entry>
 	</section>

@@ -15,20 +15,20 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp">
+        android:paddingTop="4dp"
+        android:paddingBottom="2dp">
 
         <RelativeLayout
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
             android:background="@drawable/round_shape_outline_color_c"
             android:padding="2dp">
 
             <ImageView
                 android:id="@+id/button_icon"
-                android:layout_width="52dp"
-                android:layout_height="52dp"
-                android:padding="12dp"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:padding="10dp"
                 android:focusable="true"
                 android:clickable="true"
                 android:background="@drawable/round_shape"
@@ -40,10 +40,10 @@
 
         <TextView
             android:id="@+id/button_text"
-            style='@{"call_action_button"}'
+            style='@{"door_action_button"}'
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:gravity="center"
             android:maxLines="2"
             android:ellipsize="end"
