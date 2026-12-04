@@ -1151,7 +1151,7 @@
 	</section>
 	
 	<section name="action_open_door">
-		<entry name="sv">Öppna dörren</entry>
+		<entry name="sv">Öppna (momentant)</entry>
 		<entry name="default">Open the door</entry>
 		<entry name="fr">Ouvrir la porte</entry>
 		<entry name="pl">Otwórz drzwi</entry>
@@ -1178,7 +1178,7 @@
 	</section>
 
 	<section name="action_unlock">
-		<entry name="sv">Lås upp</entry>
+		<entry name="sv">Lås upp entrén</entry>
 		<entry name="default">Unlock</entry>
 		<entry name="fr">Dévérouiller</entry>
 		<entry name="pl">Otwórz</entry>
@@ -1186,9 +1186,14 @@
 		<entry name="bg">Отключване</entry>
 	</section>
 	
-	<section name="action_unlock_long">
-		<entry name="sv">Håll upplåst</entry>
-		<entry name="default">Keep unlocked</entry>
+	<section name="action_lock">
+		<entry name="sv">Lås entrén</entry>
+		<entry name="default">Lock the entrance</entry>
+	</section>
+
+	<section name="action_garage_lock">
+		<entry name="sv">Lås garaget</entry>
+		<entry name="default">Lock the garage</entry>
 	</section>
 
 	<section name="action_garage">

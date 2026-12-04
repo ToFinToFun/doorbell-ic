@@ -19,13 +19,17 @@
 	</section>
 
 	<!-- Doorbell-IC -->
-	<section name="action_unlock_long">
-		<entry name="textkey">action_unlock_long</entry>
-		<entry name="icon">icons/unlock</entry>
+	<section name="action_lock">
+		<entry name="textkey">action_lock</entry>
+		<entry name="icon">icons/lock</entry>
 	</section>
 	<section name="action_garage">
 		<entry name="textkey">action_garage</entry>
-		<entry name="icon">icons/door</entry>
+		<entry name="icon">icons/unlock</entry>
+	</section>
+	<section name="action_garage_lock">
+		<entry name="textkey">action_garage_lock</entry>
+		<entry name="icon">icons/lock</entry>
 	</section>
 
 </config>
