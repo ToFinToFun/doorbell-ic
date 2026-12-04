@@ -257,7 +257,7 @@ class CoreContext(
 
     companion object {
         const val PROVISIONING_ME = "https://flexisip.paasovaara.se/provisioning/me"
-        const val SILENCE_DB = -40f
+        const val SILENCE_DB = -30f // gatuljud från intercomen ligger runt -37..-40 dB, tal över -25
     }
 
 
