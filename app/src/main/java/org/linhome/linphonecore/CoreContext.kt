@@ -138,6 +138,16 @@ class CoreContext(
             message: String
         ) {
             Log.i("[Context] Call state changed [$state]")
+            // Doorbell-IC: inget samtal får hänga kvar och blockera intercomen; längst 5 minuter.
+            if (state == Call.State.Connected) {
+                val callId = call.callLog.callId
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                    core.calls.firstOrNull { it.callLog.callId == callId }?.also {
+                        Log.i("[Context] max call duration reached -> terminate")
+                        it.terminate()
+                    }
+                }, 5 * 60_000L)
+            }
             if (state == Call.State.IncomingReceived) {
 
                 if (core.callsNb > 1) {

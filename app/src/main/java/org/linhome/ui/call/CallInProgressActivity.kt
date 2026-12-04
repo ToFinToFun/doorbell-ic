@@ -168,4 +168,14 @@ class CallInProgressActivity : CallGenericActivity() {
 
     }
 
+    // Doorbell-IC: lämnar man samtalsskärmen (hem, appbyte) läggs samtalet på. Annars fortsatte samtalet osynligt
+    // och intercomen svarade "upptagen" (486) på alla nya samtal (2026-12-04).
+    override fun onStop() {
+        if (!isChangingConfigurations && coreContext.core.callsNb > 0) {
+            Log.i("[Call Activity] left call screen -> terminating calls")
+            coreContext.core.calls.forEach { it.terminate() }
+        }
+        super.onStop()
+    }
+
 }
