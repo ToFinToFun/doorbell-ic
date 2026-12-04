@@ -138,22 +138,24 @@ class CoreContext(
             message: String
         ) {
             Log.i("[Context] Call state changed [$state]")
-            // Doorbell-IC: inget samtal får hänga kvar och blockera intercomen; längst 5 minuter.
-            if (state == Call.State.Connected) {
-                val callId = call.callLog.callId
-                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                    core.calls.firstOrNull { it.callLog.callId == callId }?.also {
-                        Log.i("[Context] max call duration reached -> terminate")
-                        it.terminate()
-                    }
-                }, 5 * 60_000L)
-            }
+            // Doorbell-IC: inget samtal får hänga kvar och blockera intercomen:
+            // längst 5 minuter, och läggs på efter 1 minut utan ljud åt något håll.
+            if (state == Call.State.StreamsRunning) watchCall(call)
             if (state == Call.State.IncomingReceived) {
 
                 if (core.callsNb > 1) {
-                    call.decline(Reason.Busy)
-                    return
+                    // Doorbell-IC: trycker man igen på samma intercom avslutas det gamla samtalet och det nya ringer.
+                    val same = core.calls.filter { it != call &&
+                            it.remoteAddress.username == call.remoteAddress.username &&
+                            it.remoteAddress.domain == call.remoteAddress.domain }
+                    if (same.isNotEmpty()) {
+                        Log.i("[Context] new call from same device -> ending previous call")
+                        same.forEach { it.terminate() }
+                    } else {
+                        call.decline(Reason.Busy)
+                        return
                     }
+                }
 
                 if (gsmCallActive()) {
                     Log.w("[Context] Receiving a Linhome call while a GSM call is active")
@@ -255,6 +257,7 @@ class CoreContext(
 
     companion object {
         const val PROVISIONING_ME = "https://flexisip.paasovaara.se/provisioning/me"
+        const val SILENCE_DB = -40f
     }
 
 
@@ -325,6 +328,33 @@ class CoreContext(
                 Log.e("[Context] settings fetch failed: $e")
             }
         }.start()
+    }
+
+
+    // Doorbell-IC: övervaka ett pågående samtal (se onCallStateChanged)
+    private val watchedCalls = HashSet<String>()
+    private fun watchCall(call: Call) {
+        val callId = call.callLog.callId ?: return
+        if (!watchedCalls.add(callId)) return
+        val start = System.currentTimeMillis()
+        var lastSound = start
+        val handler = android.os.Handler(android.os.Looper.getMainLooper())
+        val tick = object : Runnable {
+            override fun run() {
+                val c = core.calls.firstOrNull { it.callLog.callId == callId }
+                if (c == null) { watchedCalls.remove(callId); return }
+                val now = System.currentTimeMillis()
+                val play = c.playVolume; val rec = c.recordVolume
+                if (play > SILENCE_DB || rec > SILENCE_DB) lastSound = now
+                when {
+                    now - start > 5 * 60_000L -> { Log.i("[Context] max call duration -> terminate"); c.terminate(); return }
+                    now - lastSound > 60_000L -> { Log.i("[Context] 1 min silence (play=$play rec=$rec) -> terminate"); c.terminate(); return }
+                }
+                if ((now - start) % 30_000L < 2_000L) Log.i("[Context] call volume play=$play rec=$rec")
+                handler.postDelayed(this, 2_000L)
+            }
+        }
+        handler.postDelayed(tick, 2_000L)
     }
 
     private fun coreThreadPost(r: () -> Unit) {

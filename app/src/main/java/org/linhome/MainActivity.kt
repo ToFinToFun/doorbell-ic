@@ -377,6 +377,19 @@ class MainActivity : GenericActivity() {
         if (LinhomeApplication.coreContext.closeAppUponCallFinish) {
             LinhomeApplication.coreContext.closeAppUponCallFinish = false
             finish()
+            return
+        }
+        // Doorbell-IC: pågår ett samtal (man lämnade samtalsskärmen) kommer man tillbaka till det.
+        LinhomeApplication.coreContext.core.currentCall?.also { call ->
+            val target = when (call.state) {
+                org.linphone.core.Call.State.IncomingReceived, org.linphone.core.Call.State.IncomingEarlyMedia ->
+                    org.linhome.ui.call.CallIncomingActivity::class.java
+                org.linphone.core.Call.State.OutgoingInit, org.linphone.core.Call.State.OutgoingProgress,
+                org.linphone.core.Call.State.OutgoingRinging, org.linphone.core.Call.State.OutgoingEarlyMedia ->
+                    org.linhome.ui.call.CallOutgoingActivity::class.java
+                else -> org.linhome.ui.call.CallInProgressActivity::class.java
+            }
+            startActivity(android.content.Intent(this, target))
         }
     }
 
