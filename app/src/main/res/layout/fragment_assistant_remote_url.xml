@@ -14,7 +14,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        backgoundcolor='@{"color_c"}'
+        backgoundcolor='@{"color_bg"}'
         tools:context=".ui.assistant.remote.RemoteUrlAccountFragment">
 
             <TextView

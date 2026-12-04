@@ -13,7 +13,7 @@
             android:visibility="visible"
             android:layout_centerInParent="true"
             android:layout_toLeftOf="@+id/icons"
-            backgoundcolor='@{"color_c"}'
+            backgoundcolor='@{"color_bg"}'
              />
 
         <LinearLayout
@@ -52,7 +52,7 @@
             android:visibility="visible"
             android:layout_centerInParent="true"
             android:layout_toRightOf="@+id/icons"
-            backgoundcolor='@{"color_c"}'
+            backgoundcolor='@{"color_bg"}'
             />
 
     </RelativeLayout>

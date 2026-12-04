@@ -1,33 +1,35 @@
 <config xmlns="http://www.linphone.org/xsds/lpconfig.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.linphone.org/xsds/lpconfig.xsd lpconfig.xsd">
 	<section name="colors">
-		<entry name="color_a">#ffff5e00</entry>
-		<entry name="color_b">#444444</entry>
+		<entry name="color_bg">#081430</entry>
+		<entry name="color_card">#12224a</entry>
+		<entry name="color_a">#ff1e6bff</entry>
+		<entry name="color_b">#e6ecf5</entry>
 		<entry name="color_c">#ffffff</entry>
-		<entry name="color_d">#f4f4f4</entry>
+		<entry name="color_d">#12224a</entry>
 		<entry name="color_ealpha_10">#19e20000</entry>
 		<entry name="color_e">#e20000</entry>
-		<entry name="color_f">#e6e6e6</entry>
-		<entry name="color_g">#9f9f9f</entry>
-		<entry name="color_h">#c7c7c7</entry>
-		<entry name="color_i">#dddddd</entry>
-		<entry name="color_j">#313131</entry>
+		<entry name="color_f">#24345c</entry>
+		<entry name="color_g">#8a9bb8</entry>
+		<entry name="color_h">#24345c</entry>
+		<entry name="color_i">#2c3e6b</entry>
+		<entry name="color_j">#2a3b66</entry>
 		<entry name="color_k">#67ae63</entry>
 		<entry name="color_l">#000000</entry>
 		<entry name="color_m">#6081c9</entry>
-		<entry name="color_n">#ffdde6f5</entry>
-		<entry name="color_o">#d44e00</entry>
-		<entry name="color_p">#ffc09b</entry>
+		<entry name="color_n">#ff12224a</entry>
+		<entry name="color_o">#1554cc</entry>
+		<entry name="color_p">#9cc3ff</entry>
 		<entry name="color_q">#40793d</entry>
 		<entry name="color_r">#b60000</entry>
-		<entry name="color_s">#ffb863</entry>
-		<entry name="color_t">#ffc9a1</entry> <!-- border of new history items -->
-		<entry name="color_u">#d8d8d8</entry> <!-- background of image place holder in history list -->
+		<entry name="color_s">#3fd0ff</entry>
+		<entry name="color_t">#3fd0ff</entry> <!-- border of new history items -->
+		<entry name="color_u">#24345c</entry> <!-- background of image place holder in history list -->
 
 		
 		
 		<!-- Android specific -->
-		<entry name="notification_led_color">#ffff5e00</entry>
-		<entry name="progress_bar">#ffb863</entry>
+		<entry name="notification_led_color">#ff1e6bff</entry>
+		<entry name="progress_bar">#3fd0ff</entry>
 
 
 	</section>
@@ -35,8 +37,8 @@
 	<!-- Gradient color gradient-color.<key in app> -->
 
 	<section name="gradient-color.dark_light_vertical_gradient"> <!--Used by launch screen -->
-		<entry name="from">color_a</entry>
-		<entry name="to">color_s</entry>
+		<entry name="from">color_bg</entry>
+		<entry name="to">color_card</entry>
 		<entry name="orientation">top_bottom</entry> <!--Supported values are : top_bottom (default), bottom_top, right_left, left_right -->
 	</section>
 
@@ -313,7 +315,7 @@
 
 
 	<section name="textview-style.info_bubble"> <!-- example Select the type of device -->
-		<entry name="text-color">color_j</entry>
+		<entry name="text-color">color_g</entry>
 		<entry name="font">Roboto-Regular</entry>
 		<entry name="size">10</entry>
 		<entry name="align">center</entry>
@@ -329,7 +331,7 @@
 	</section>
 
 	<section name="textview-style.device_list_device_address">
-		<entry name="text-color">color_j</entry>
+		<entry name="text-color">color_g</entry>
 		<entry name="font">Roboto-Regular</entry> <!-- Font name must match name in ZIP or in Asset of the app. Asset is looked up first then zip -->
 		<entry name="size">10</entry>
 		<entry name="align">center</entry> <!--  supported values are : start (default), center, end. -->

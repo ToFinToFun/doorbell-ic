@@ -20,11 +20,7 @@
 	</section>
 
 	<section name="splash_title">
-		<entry name="default">The white label app for IP intercom systems</entry>
-		<entry name="fr">L'app customisable pour les interphones IP</entry>
-		<entry name="pl">Konfigurowalna aplikacja dla domofonów IP</entry>
-		<entry name="de">Die frei konfigurierbare App für IP-Gegensprechanlagen</entry>
-		<entry name="bg">Приложението с бял етикет за IP домофонни системи</entry>
+		<entry name="default">Paasovaara IC</entry>
 	</section>
 
 	<section name="devices">
@@ -276,11 +272,11 @@
 
 
 	<section name="assistant_remote_prov_infobubble">
-		<entry name="default">Automatically configure the app by downloading the configuration file that you have generated. The file must follow Linhome's format. More info at https://www.wiki.linphone.org.</entry>
-		<entry name="fr">Configurez automatiquement l'application en téléchargeant le fichier de configuration que vous avez généré. Ce fichier doit suivre le format spécifique Linhome. Plus d'infos sur https://wiki.linphone.org.</entry>
-		<entry name="pl">Automatycznie skonfiguruj aplikację, pobierając wygenerowany plik konfiguracyjny. Plik musi być zgodny z formatem Linhome. Więcej informacji na https://www.wiki.linphone.org.</entry>
-		<entry name="de">Konfigurieren Sie die App automatisch, indem Sie die von Ihnen generierte Konfigurationsdatei herunterladen. Die Datei muss dem Linhome-Format folgen. Mehr Informationen unter https://www.wiki.linphone.org.</entry>
-		<entry name="bg">Настройте приложението автоматично, като изтеглите генерирания от вас конфигурационен файл. Файлът трябва да следва формата на Linhome. Повече информация на https://www.wiki.linphone.org.</entry>
+		<entry name="default">Automatically configure the app by downloading the configuration file that you have generated. The file must follow the server's format. More info at https://www.wiki.linphone.org.</entry>
+		<entry name="fr">Configurez automatiquement l'application en téléchargeant le fichier de configuration que vous avez généré. Ce fichier doit suivre le format spécifique Paasovaara IC. Plus d'infos sur https://wiki.linphone.org.</entry>
+		<entry name="pl">Automatycznie skonfiguruj aplikację, pobierając wygenerowany plik konfiguracyjny. Plik musi być zgodny z formatem Paasovaara IC. Więcej informacji na https://www.wiki.linphone.org.</entry>
+		<entry name="de">Konfigurieren Sie die App automatisch, indem Sie die von Ihnen generierte Konfigurationsdatei herunterladen. Die Datei muss dem Paasovaara IC-Format folgen. Mehr Informationen unter https://www.wiki.linphone.org.</entry>
+		<entry name="bg">Настройте приложението автоматично, като изтеглите генерирания от вас конфигурационен файл. Файлът трябва да следва формата на Paasovaara IC. Повече информация на https://www.wiki.linphone.org.</entry>
 	</section>
 	
 	
@@ -657,7 +653,7 @@
 	</section>
 	
 	<section name="sip_domain_hint">
-		<entry name="default">sip.linhome.org</entry>
+		<entry name="default">voip.paasovaara.se</entry>
 	</section>
 		
 	<section name="sip_proxy_hint">
@@ -818,11 +814,11 @@
 	</section>
 	
 	<section name="account_manage_on_freesip_message">
-		<entry name="default">{appname} accounts can be managed via Linhome's online SIP service. If you change your password or delete your account via the web platform, you will need to disconnect and reconnect your account inside the app to update your credentials.</entry>
-		<entry name="fr">La gestion du compte {appname} s'effectue via le service SIP en ligne de Linhome. Si vous modifiez votre de passe ou supprimez votre compte depuis la plateforme web, vous devrez déconnecter puis reconnecter votre compte depuis l'app pour mettre à jour vos identifiants.</entry>
-		<entry name="pl">Kontami {appname} można zarządzać za pośrednictwem internetowej usługi SIP firmy Linhome. Jeśli zmienisz hasło lub usuniesz konto za pośrednictwem platformy internetowej, będziesz musiał rozłączyć i ponownie połączyć swoje konto w aplikacji, aby zaktualizować swoje poświadczenia.</entry>
-		<entry name="de">Konten von {appname} können über den Online-SIP-Dienst von Linhome verwaltet werden. Wenn Sie Ihr Kennwort ändern oder Ihr Konto über die Webplattform löschen, müssen Sie die Verbindung zu Ihrem Konto innerhalb der App trennen und erneut verbinden, um Ihre Anmeldeinformationen zu aktualisieren.</entry>
-		<entry name="bg">Профилите в {appname} могат да се управляват чрез онлайн SIP услугата на Linhome. Ако промените паролата си или изтриете профила си чрез уеб платформата, ще трябва да прекъснете връзката с профила си в приложението и да го свържете отново, за да обновите данните си.</entry>
+		<entry name="default">{appname} accounts can be managed via the server's online SIP service. If you change your password or delete your account via the web platform, you will need to disconnect and reconnect your account inside the app to update your credentials.</entry>
+		<entry name="fr">La gestion du compte {appname} s'effectue via le service SIP en ligne de Paasovaara IC. Si vous modifiez votre de passe ou supprimez votre compte depuis la plateforme web, vous devrez déconnecter puis reconnecter votre compte depuis l'app pour mettre à jour vos identifiants.</entry>
+		<entry name="pl">Kontami {appname} można zarządzać za pośrednictwem internetowej usługi SIP firmy Paasovaara IC. Jeśli zmienisz hasło lub usuniesz konto za pośrednictwem platformy internetowej, będziesz musiał rozłączyć i ponownie połączyć swoje konto w aplikacji, aby zaktualizować swoje poświadczenia.</entry>
+		<entry name="de">Konten von {appname} können über den Online-SIP-Dienst von Paasovaara IC verwaltet werden. Wenn Sie Ihr Kennwort ändern oder Ihr Konto über die Webplattform löschen, müssen Sie die Verbindung zu Ihrem Konto innerhalb der App trennen und erneut verbinden, um Ihre Anmeldeinformationen zu aktualisieren.</entry>
+		<entry name="bg">Профилите в {appname} могат да се управляват чрез онлайн SIP услугата на Paasovaara IC. Ако промените паролата си или изтриете профила си чрез уеб платформата, ще трябва да прекъснете връзката с профила си в приложението и да го свържете отново, за да обновите данните си.</entry>
 	</section>
 	
 	<!-- Registration states -->
@@ -902,7 +898,7 @@
 	</section>
 		
 	<section name="support_email_android">
-		<entry name="default">linhome-android@belledonne-communications.com</entry>
+		<entry name="default"></entry>
 	</section>
 	
 	<section name="support_email_ios">
@@ -1075,7 +1071,7 @@
 	</section>
 	
 	<section name="device_address_hint">
-		<entry name="default">ex : sip:1234@sip.linhome.org</entry>
+		<entry name="default">ex : sip:1234@voip.paasovaara.se</entry>
 	</section>
 		
 	<section name="device_type_select">
@@ -1662,19 +1658,19 @@
 	</section>
 
 	<section name="linhome_account_creation_failed">
-		<entry name="default">An error has occurred. Please try again later or contact Linhome's support team. Error code: {0}</entry>
-		<entry name="fr">Une erreur est survenue. Réessayez ultérieurement ou contactez le service de support de Linhome. Code d'erreur: {0}</entry>
-		<entry name="pl">Wystąpił błąd. Spróbuj ponownie później lub skontaktuj się z zespołem pomocy Linhome. Kod błędu: {0}</entry>
-		<entry name="de">Ein Fehler ist aufgetreten. Versuchen Sie es später erneut oder wenden Sie sich an das Supportteam von Linhome. Fehlercode: {0}</entry>
-		<entry name="bg">Възникна грешка. Моля, опитайте отново по-късно или се свържете с екипа за поддръжка на Linhome. Код на грешката: {0}</entry>
+		<entry name="default">An error has occurred. Please try again later or contact the server's support team. Error code: {0}</entry>
+		<entry name="fr">Une erreur est survenue. Réessayez ultérieurement ou contactez le service de support de Paasovaara IC. Code d'erreur: {0}</entry>
+		<entry name="pl">Wystąpił błąd. Spróbuj ponownie później lub skontaktuj się z zespołem pomocy Paasovaara IC. Kod błędu: {0}</entry>
+		<entry name="de">Ein Fehler ist aufgetreten. Versuchen Sie es später erneut oder wenden Sie sich an das Supportteam von Paasovaara IC. Fehlercode: {0}</entry>
+		<entry name="bg">Възникна грешка. Моля, опитайте отново по-късно или се свържете с екипа за поддръжка на Paasovaara IC. Код на грешката: {0}</entry>
 	</section>
 
 	<section name="linhome_account_creation_request_failed">
-		<entry name="default">Request failed. Please try again later or contact Linhome's support team.</entry>
-		<entry name="fr">Une erreur de requête est survenue. Rééssayez ultérieurement ou contactez le service de support de Linhome.</entry>
-		<entry name="pl">Żądanie nie powiodło się. Spróbuj ponownie później lub skontaktuj się z zespołem pomocy Linhome.</entry>
-		<entry name="de">Die Anforderung ist fehlgeschlagen. Versuchen Sie es später erneut oder wenden Sie sich an das Supportteam von Linhome.</entry>
-		<entry name="bg">Заявката не бе успешна. Моля, опитайте отново по-късно или се свържете с екипа за поддръжка на Linhome.</entry>
+		<entry name="default">Request failed. Please try again later or contact the server's support team.</entry>
+		<entry name="fr">Une erreur de requête est survenue. Rééssayez ultérieurement ou contactez le service de support de Paasovaara IC.</entry>
+		<entry name="pl">Żądanie nie powiodło się. Spróbuj ponownie później lub skontaktuj się z zespołem pomocy Paasovaara IC.</entry>
+		<entry name="de">Die Anforderung ist fehlgeschlagen. Versuchen Sie es später erneut oder wenden Sie sich an das Supportteam von Paasovaara IC.</entry>
+		<entry name="bg">Заявката не бе успешна. Моля, опитайте отново по-късно или се свържете с екипа за поддръжка на Paasovaara IC.</entry>
 	</section>
 	
 	<!-- Android specifics end -->

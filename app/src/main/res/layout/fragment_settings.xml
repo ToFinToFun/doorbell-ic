@@ -16,7 +16,7 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        backgoundcolor='@{"color_c"}'
+        backgoundcolor='@{"color_bg"}'
         android:layout_height="match_parent">
 
     <LinearLayout

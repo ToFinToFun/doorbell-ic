@@ -117,6 +117,14 @@ class CoreContext(
         override fun onGlobalStateChanged(core: Core, state: GlobalState, message: String) {
             Log.i("[Context] Global state changed [$state]")
             if (state == GlobalState.On) {
+                // Doorbell-IC: registreringen ska gälla ett år (push väcker appen); annars SDK-standard 3600 s
+                // och telefonen blir onåbar om Android stänger appen i bakgrunden.
+                core.accountList.forEach { account ->
+                    if (account.params.expires < 31536000) {
+                        Log.i("[Context] expires ${account.params.expires} -> 31536000 for ${account.params.identityAddress?.asStringUriOnly()}")
+                        account.params = account.params.clone().also { it.expires = 31536000 }
+                    }
+                }
                 Log.d("[Context] Configuration is \n : ${core.config.dump()}")
                 reAssertKeepAliveForegroundServiceAfterStartup()
             }
