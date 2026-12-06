@@ -43,6 +43,8 @@ object Texts {
         return textsConfig.let { config ->
             config.getString(key,deviceLanguage,null)?.also { translation ->
                 return translation
+            } ?: config.getString(key,"sv",null)?.also { svenska -> // Doorbell-IC: svenska före engelska
+                return svenska
             } ?: config.getString(key,"default",null)?.also {default ->
                 return default
             } ?: key
