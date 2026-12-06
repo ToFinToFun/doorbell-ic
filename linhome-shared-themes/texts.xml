@@ -1951,4 +1951,19 @@
 		<entry name="bg">Затвори</entry>
 	</section>
 
+	<section name="settings">
+		<entry name="default">Settings</entry>
+		<entry name="sv">Inställningar</entry>
+	</section>
+
+	<section name="about">
+		<entry name="default">About</entry>
+		<entry name="sv">Om appen</entry>
+	</section>
+
+	<section name="delete">
+		<entry name="default">Delete</entry>
+		<entry name="sv">Ta bort</entry>
+	</section>
+
 </config>
