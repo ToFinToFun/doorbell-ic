@@ -257,64 +257,85 @@ class CoreContext(
 
     companion object {
         const val PROVISIONING_ME = "https://flexisip.paasovaara.se/provisioning/me"
+        const val LOG_UPLOAD = "https://flexisip.paasovaara.se/provisioning/logg"
         const val SILENCE_DB = -30f // gatuljud från intercomen ligger runt -37..-40 dB, tal över -25
     }
 
+
+    // Doorbell-IC: HTTP-anrop till vår server med SIP-kontots digest-inloggning (samma ha1 som Flexisip).
+    // Returnerar (svarskod, svarstext). Körs i en bakgrundstråd.
+    private fun digestRequest(urlStr: String, method: String, body: ByteArray? = null,
+                              headers: Map<String, String> = emptyMap()): Pair<Int, String> {
+        val account = core.defaultAccount ?: core.accountList.firstOrNull() ?: return Pair(-1, "inget konto")
+        val user = account.params.identityAddress?.username ?: return Pair(-1, "inget konto")
+        val domain = account.params.identityAddress?.domain ?: return Pair(-1, "inget konto")
+        val infos = core.authInfoList.filter { it.username == user && !it.ha1.isNullOrEmpty() }
+        if (infos.isEmpty()) return Pair(-1, "ingen inloggning")
+        val url = java.net.URL(urlStr)
+        fun open(auth: String?): java.net.HttpURLConnection =
+            (url.openConnection() as java.net.HttpURLConnection).apply {
+                connectTimeout = 15000; readTimeout = 60000
+                requestMethod = method
+                setRequestProperty("From", "sip:$user@$domain")
+                setRequestProperty("User-Agent", core.userAgent)
+                headers.forEach { (k, v) -> setRequestProperty(k, v) }
+                if (auth != null) setRequestProperty("Authorization", auth)
+            }
+        // Första anropet utan kropp, bara för att få serverns utmaning (nonce)
+        val first = open(null)
+        first.responseCode
+        val challenge = first.headerFields.entries
+            .filter { it.key.equals("WWW-Authenticate", true) }.flatMap { it.value }.joinToString(", ")
+        first.disconnect()
+        fun attr(c: String, n: String) =
+            Regex("$n=\"?([^\",]*)\"?").find(c)?.groupValues?.get(1)
+        val challenges = challenge.split(Regex("(?=Digest )")).filter { it.startsWith("Digest") }
+        var chosen: Pair<String, org.linphone.core.AuthInfo>? = null
+        for (alg in listOf("SHA-256", "MD5")) {
+            val c = challenges.firstOrNull { (attr(it, "algorithm") ?: "MD5").equals(alg, true) } ?: continue
+            val ai = infos.firstOrNull { (it.algorithm ?: "MD5").equals(alg, true) } ?: continue
+            chosen = Pair(c, ai); break
+        }
+        if (chosen == null) return Pair(-1, "ingen digest-utmaning")
+        val (c, ai) = chosen
+        val alg = attr(c, "algorithm") ?: "MD5"
+        val md = if (alg.equals("SHA-256", true)) "SHA-256" else "MD5"
+        fun h(x: String) = java.security.MessageDigest.getInstance(md).digest(x.toByteArray())
+            .joinToString("") { "%02x".format(it) }
+        val realm = attr(c, "realm") ?: domain
+        val nonce = attr(c, "nonce") ?: ""
+        val opaque = attr(c, "opaque")
+        val cnonce = java.util.UUID.randomUUID().toString().replace("-", "").take(16)
+        val nc = "00000001"
+        val uri = url.file
+        val resp = h("${ai.ha1}:$nonce:$nc:$cnonce:auth:${h("$method:$uri")}")
+        val auth = "Digest username=\"$user\", realm=\"$realm\", nonce=\"$nonce\", uri=\"$uri\", " +
+                "algorithm=$alg, qop=auth, nc=$nc, cnonce=\"$cnonce\", response=\"$resp\"" +
+                (if (opaque != null) ", opaque=\"$opaque\"" else "")
+        val conn = open(auth)
+        if (body != null) {
+            conn.doOutput = true
+            conn.setFixedLengthStreamingMode(body.size)
+            conn.outputStream.use { it.write(body) }
+        }
+        val code = conn.responseCode
+        val text = try {
+            (if (code in 200..299) conn.inputStream else conn.errorStream)?.bufferedReader()?.readText() ?: ""
+        } catch (e: Exception) { "" }
+        conn.disconnect()
+        return Pair(code, text)
+    }
 
     // Doorbell-IC: hämta inställningar från servern (Account Manager /provisioning/me) med kontots
     // digest-inloggning och spara dem; de gäller fullt ut från nästa start. Körs i bakgrunden efter varje start.
     private var settingsFetched = false
     private fun fetchServerSettings() {
         if (settingsFetched) return
-        val account = core.defaultAccount ?: core.accountList.firstOrNull() ?: return
-        val user = account.params.identityAddress?.username ?: return
-        val domain = account.params.identityAddress?.domain ?: return
-        val infos = core.authInfoList.filter { it.username == user && !it.ha1.isNullOrEmpty() }
-        if (infos.isEmpty()) return
         settingsFetched = true
         Thread {
             try {
-                val url = java.net.URL(PROVISIONING_ME)
-                fun open(auth: String?): java.net.HttpURLConnection =
-                    (url.openConnection() as java.net.HttpURLConnection).apply {
-                        connectTimeout = 15000; readTimeout = 15000
-                        setRequestProperty("X-Linphone-Provisioning", "1")
-                        setRequestProperty("From", "sip:$user@$domain")
-                        setRequestProperty("User-Agent", core.userAgent)
-                        if (auth != null) setRequestProperty("Authorization", auth)
-                    }
-                val first = open(null)
-                val challenge = first.headerFields.entries
-                    .filter { it.key.equals("WWW-Authenticate", true) }.flatMap { it.value }.joinToString(", ")
-                first.disconnect()
-                fun attr(c: String, n: String) =
-                    Regex("$n=\"?([^\",]*)\"?").find(c)?.groupValues?.get(1)
-                val challenges = challenge.split(Regex("(?=Digest )")).filter { it.startsWith("Digest") }
-                var chosen: Pair<String, org.linphone.core.AuthInfo>? = null
-                for (alg in listOf("SHA-256", "MD5")) {
-                    val c = challenges.firstOrNull { (attr(it, "algorithm") ?: "MD5").equals(alg, true) } ?: continue
-                    val ai = infos.firstOrNull { (it.algorithm ?: "MD5").equals(alg, true) } ?: continue
-                    chosen = Pair(c, ai); break
-                }
-                if (chosen == null) { Log.e("[Context] settings: no usable digest challenge"); settingsFetched = false; return@Thread }
-                val (c, ai) = chosen
-                val alg = attr(c, "algorithm") ?: "MD5"
-                val md = if (alg.equals("SHA-256", true)) "SHA-256" else "MD5"
-                fun h(x: String) = java.security.MessageDigest.getInstance(md).digest(x.toByteArray())
-                    .joinToString("") { "%02x".format(it) }
-                val realm = attr(c, "realm") ?: domain
-                val nonce = attr(c, "nonce") ?: ""
-                val opaque = attr(c, "opaque")
-                val cnonce = java.util.UUID.randomUUID().toString().replace("-", "").take(16)
-                val nc = "00000001"
-                val resp = h("${ai.ha1}:$nonce:$nc:$cnonce:auth:${h("GET:${url.path}")}")
-                val auth = "Digest username=\"$user\", realm=\"$realm\", nonce=\"$nonce\", uri=\"${url.path}\", " +
-                        "algorithm=$alg, qop=auth, nc=$nc, cnonce=\"$cnonce\", response=\"$resp\"" +
-                        (if (opaque != null) ", opaque=\"$opaque\"" else "")
-                val conn = open(auth)
-                val code = conn.responseCode
-                val xml = if (code == 200) conn.inputStream.bufferedReader().readText() else ""
-                conn.disconnect()
+                val (code, xml) = digestRequest(PROVISIONING_ME, "GET",
+                    headers = mapOf("X-Linphone-Provisioning" to "1"))
                 Log.i("[Context] settings: /provisioning/me -> $code (${xml.length} bytes)")
                 if (code != 200 || !xml.contains("<config")) { settingsFetched = false; return@Thread }
                 coreThreadPost {
@@ -327,6 +348,35 @@ class CoreContext(
                 settingsFetched = false
                 Log.e("[Context] settings fetch failed: $e")
             }
+        }.start()
+    }
+
+    // Doorbell-IC: skicka appens loggfiler (linphone*.log i filesDir) gzip-packade till vår server, inloggad med
+    // SIP-kontot. SDK:ns egen uploadLogCollection skickade alltid en tom kropp (2026-12-07), därför egen uppladdning.
+    // done(lyckades, svar) anropas på huvudtråden.
+    fun uploadLogs(done: ((Boolean, String) -> Unit)? = null) {
+        Thread {
+            var ok = false; var answer = ""
+            try {
+                val files = context.filesDir.listFiles { f -> f.isFile && f.name.matches(Regex("linphone.*\\.log")) }
+                    ?.sortedBy { it.lastModified() } ?: emptyList()
+                val buf = java.io.ByteArrayOutputStream()
+                java.util.zip.GZIPOutputStream(buf).use { gz ->
+                    files.forEach { f ->
+                        gz.write("===== ${f.name} (${f.length()} bytes)\n".toByteArray())
+                        f.inputStream().use { it.copyTo(gz) }
+                    }
+                }
+                Log.i("[Context] uploading ${files.size} log files (${buf.size()} bytes gzip)")
+                val (code, text) = digestRequest(LOG_UPLOAD, "POST", buf.toByteArray(),
+                    mapOf("Content-Type" to "application/gzip"))
+                ok = code == 200; answer = text.trim()
+                Log.i("[Context] log upload -> $code $answer")
+            } catch (e: Exception) {
+                answer = e.toString()
+                Log.e("[Context] log upload failed: $e")
+            }
+            if (done != null) android.os.Handler(android.os.Looper.getMainLooper()).post { done(ok, answer) }
         }.start()
     }
 
@@ -363,20 +413,8 @@ class CoreContext(
 
     // Doorbell-IC: skicka loggen till vår egen server 45 s och 5 min efter varje start (felsökning utan att vara hemma)
     private fun scheduleLogUpload() {
-        val url = context.getString(R.string.log_upload_url)
-        if (url.isEmpty()) return
         val handler = android.os.Handler(android.os.Looper.getMainLooper())
-        listOf(45_000L, 300_000L).forEach { delay ->
-            handler.postDelayed({
-                try {
-                    core.logCollectionUploadServerUrl = url
-                    Log.i("[Context] uploading log collection")
-                    core.uploadLogCollection()
-                } catch (e: Exception) {
-                    Log.e("[Context] log upload failed: $e")
-                }
-            }, delay)
-        }
+        listOf(45_000L, 300_000L).forEach { delay -> handler.postDelayed({ uploadLogs() }, delay) }
     }
 
     fun start(isPush: Boolean = false, startService: Boolean = true) {

@@ -89,10 +89,8 @@ android {
         applicationId "se.paasovaara.doorbellic"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 45
-        versionName "1.5.5"
-        // Doorbell-IC: adress dit appen skickar sin logg (hemlig nyckel, ges vid bygget: -PlogUploadUrl=...)
-        resValue "string", "log_upload_url", (project.findProperty("logUploadUrl") ?: "")
+        versionCode 46
+        versionName "1.5.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 

@@ -993,8 +993,8 @@
 	</section>
 	
 	<section name="log_upload_success">
-		<entry name="default">Log successfully uploaded. URL copied to clipboard.</entry>
-		<entry name="sv">Loggen har laddats upp. Länken är kopierad.</entry>
+		<entry name="default">Log sent to the server.</entry>
+		<entry name="sv">Loggen har skickats till servern.</entry>
 		<entry name="fr">Le fichier de diagnostic a été téléchargé. L'URL a été copiée dans le presse-papier.</entry>
 		<entry name="pl">Dziennik został pomyślnie przesłany. URL skopiowany do schowka.</entry>
 		<entry name="de">Protokoll erfolgreich hochgeladen. URL in Zwischenablage kopiert.</entry>

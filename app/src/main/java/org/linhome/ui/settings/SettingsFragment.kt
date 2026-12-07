@@ -100,28 +100,13 @@ class SettingsFragment : GenericFragment() {
         override fun onClicked() {
             showProgress()
             binding.sendLogs.root.isEnabled = false
-            settingsViewModel.logUploadResult.observe(viewLifecycleOwner, Observer { result ->
-                when (result.first) {
-                    Core.LogCollectionUploadState.InProgress -> {
-                    }
-                    Core.LogCollectionUploadState.NotDelivered -> {
-                        hideProgress()
-                        binding.sendLogs.root.isEnabled = true
-                        DialogUtil.error("log_upload_failed")
-                    }
-                    Core.LogCollectionUploadState.Delivered -> {
-                        hideProgress()
-                        binding.sendLogs.root.isEnabled = true
-                        val clipboard =
-                            requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                        val clip = ClipData.newPlainText("Logs url", result.second)
-                        clipboard.setPrimaryClip(clip)
-                        DialogUtil.toast("log_upload_success")
-                        shareUploadedLogsUrl(result.second)
-                    }
-                }
-            })
-            LinhomeApplication.coreContext.core.uploadLogCollection()
+            // Doorbell-IC: egen uppladdning till vår server (SDK:ns skickade tomt)
+            LinhomeApplication.coreContext.uploadLogs { ok, _ ->
+                if (!isAdded) return@uploadLogs
+                hideProgress()
+                binding.sendLogs.root.isEnabled = true
+                if (ok) DialogUtil.toast("log_upload_success") else DialogUtil.error("log_upload_failed")
+            }
         }
     }
 
