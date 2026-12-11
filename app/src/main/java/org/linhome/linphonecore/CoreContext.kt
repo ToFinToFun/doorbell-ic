@@ -475,6 +475,14 @@ class CoreContext(
 
         computeUserAgent()
 
+        // Doorbell-IC: kontroll att samtalet lever (SIP session timer, RFC 4028). Intercomen erbjuder 1800 s med
+        // Min-SE 90; vi svarar 90 s med intercomen som den som frågar (refresher=uac), dvs. ny fråga var ~45:e s.
+        // Svarar telefonen inte (borta, utan täckning) ska intercomen lägga på i stället för att vänta ut maxtiden.
+        core.setSessionExpiresEnabled(true)
+        core.setSessionExpiresValue(90)
+        core.setSessionExpiresMinValue(90)
+        core.setSessionExpiresRefresherValue(org.linphone.core.SessionExpiresRefresher.UAC)
+
         Log.i("[Context] Core configured")
     }
 
